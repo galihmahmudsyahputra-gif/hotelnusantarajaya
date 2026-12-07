@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel Nusantara Jaya</title>
+<meta name="description" content="Hotel Nusantara Jaya: kamar nyaman, sarapan lokal, dan Wi-Fi stabil dengan dua jalur ISP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --indigo:#14263d; --indigo-2:#1d3652; --gold:#d3a23a; --paper:#f6f7f4; --sage:#dfe7df; --ink:#1c2128; --muted:#586270;
+  --serif:"Young Serif",Georgia,"Times New Roman",serif; --sans:"Figtree",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font:400 1.0625rem/1.65 var(--sans);color:var(--ink);background:var(--paper)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.15;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+
+header.top{background:var(--indigo);color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:.75rem 2rem;align-items:center;justify-content:space-between;padding:1rem 0}
+.brand{font:1.35rem var(--serif);text-decoration:none}
+nav a{margin-right:1.25rem;text-decoration:none;color:#d9e2ec}
+nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:5px}
+
+.hero{background:var(--indigo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72' fill='none' stroke='%23d3a23a' stroke-opacity='.28' stroke-width='1.2'%3E%3Cellipse cx='36' cy='18' rx='10' ry='17'/%3E%3Cellipse cx='36' cy='54' rx='10' ry='17'/%3E%3Cellipse cx='18' cy='36' rx='17' ry='10'/%3E%3Cellipse cx='54' cy='36' rx='17' ry='10'/%3E%3C/svg%3E");color:#fff;padding:5.5rem 0 6rem}
+.hero h1{font-size:clamp(2.6rem,7vw,4.9rem);max-width:12ch}
+.hero p{max-width:34rem;font-size:1.2rem;color:#dbe4ee;margin:1.4rem 0 2rem}
+.btn{display:inline-block;background:var(--gold);color:#17202b;font-weight:700;padding:.85rem 1.5rem;border:0;border-radius:6px;text-decoration:none;cursor:pointer;font:700 1rem var(--sans)}
+.btn:hover{background:#e2b552}
+.btn.ghost{background:none;color:#fff;border:1.5px solid #8fa3b8;margin-left:.6rem}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+
+section{padding:4.5rem 0}
+section h2{font-size:clamp(1.9rem,4vw,2.6rem);margin-bottom:1.25rem}
+.lead{max-width:40rem;color:var(--muted)}
+
+.about{display:grid;gap:2.5rem;grid-template-columns:1.2fr 1fr;align-items:start}
+.facts{margin:0;padding:1.5rem;background:var(--sage);border-radius:10px;display:grid;gap:1rem}
+.facts dt{font-weight:700}
+.facts dd{margin:0;color:var(--muted)}
+
+#kamar{background:#fff}
+.room{display:grid;grid-template-columns:1fr auto;gap:.4rem 2rem;padding:1.6rem 0;border-top:1px solid #d6dbe0}
+.room:last-child{border-bottom:1px solid #d6dbe0}
+.room h3{font-size:1.5rem}
+.room p{margin:.3rem 0 0;color:var(--muted);max-width:38rem}
+.price{text-align:right;font:1.5rem var(--serif);color:var(--indigo-2);white-space:nowrap}
+.price small{display:block;font:400 .9rem var(--sans);color:var(--muted)}
+.note{margin-top:1rem;font-size:.9rem;color:var(--muted)}
+
+.fac{list-style:none;margin:2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.5rem 2rem}
+.fac li{padding-left:1rem;border-left:4px solid var(--gold)}
+.fac b{display:block;font-size:1.05rem}
+.fac span{color:var(--muted)}
+
+.net{background:var(--indigo-2);color:#fff}
+.net .lead{color:#cfdae6}
+.net code{background:rgba(255,255,255,.12);padding:.1rem .45rem;border-radius:4px}
+
+form{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem 1.25rem;max-width:640px}
+label{display:grid;gap:.3rem;font-weight:500}
+label.full,.full{grid-column:1/-1}
+input,select{font:inherit;padding:.7rem .8rem;border:1.5px solid #a9b3be;border-radius:6px;background:#fff;color:var(--ink)}
+#msg{min-height:1.5rem;color:#a02b2b;font-weight:500}
+
+footer{background:var(--indigo);color:#cfdae6;padding:2.5rem 0;font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 3rem;justify-content:space-between}
+footer b{color:#fff}
+
+@media (max-width:760px){
+  .about{grid-template-columns:1fr}
+  form{grid-template-columns:1fr}
+  .room{grid-template-columns:1fr}
+  .price{text-align:left}
+  .btn.ghost{margin:.6rem 0 0}
+  .hero{padding:3.5rem 0 4rem}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#">Hotel Nusantara Jaya</a>
+    <nav aria-label="Menu utama">
+      <a href="#tentang">Tentang</a><a href="#kamar">Kamar</a><a href="#fasilitas">Fasilitas</a><a href="#jaringan">Jaringan</a><a href="#pesan">Pesan kamar</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <h1>Menginap tenang di tengah kota</h1>
+    <p>Kamar bersih, sarapan masakan Nusantara, dan internet yang tidak putus saat Anda perlu bekerja.</p>
+    <a class="btn" href="#pesan">Pesan kamar</a><a class="btn ghost" href="#kamar">Lihat tipe kamar</a>
+  </div>
+</div>
+
+<section id="tentang">
+  <div class="wrap about">
+    <div>
+      <h2>Hotel kecil dengan layanan yang teliti</h2>
+      <p>Hotel Nusantara Jaya melayani tamu bisnis, keluarga, dan rombongan kecil. Resepsionis siap membantu sepanjang hari, dan setiap kamar dibersihkan sebelum Anda tiba.</p>
+      <p>Interior kami memakai motif kawung dari batik sebagai penanda identitas hotel, dari lobi sampai ke lorong kamar.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Check-in</dt><dd>Mulai pukul 14.00</dd></div>
+      <div><dt>Check-out</dt><dd>Paling lambat pukul 12.00</dd></div>
+      <div><dt>Jumlah kamar</dt><dd>60 kamar di 5 lantai</dd></div>
+      <div><dt>Resepsionis</dt><dd>Buka 24 jam</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="kamar">
+  <div class="wrap">
+    <h2>Pilihan kamar</h2>
+    <p class="lead">Harga per malam, sudah termasuk sarapan untuk dua orang.</p>
+    <div style="margin-top:2rem">
+      <article class="room">
+        <div><h3>Kamar Standar</h3><p>Tempat tidur double atau twin, AC, TV, dan kamar mandi dengan pemanas air. Cocok untuk satu atau dua orang.</p></div>
+        <div class="price">Rp450.000<small>per malam</small></div>
+      </article>
+      <article class="room">
+        <div><h3>Kamar Deluxe</h3><p>Ukuran lebih luas dengan meja kerja, sofa, dan jendela besar menghadap kota. Dilengkapi teko listrik dan kopi.</p></div>
+        <div class="price">Rp650.000<small>per malam</small></div>
+      </article>
+      <article class="room">
+        <div><h3>Suite Keluarga</h3><p>Dua ruang tidur dan ruang duduk terpisah untuk maksimal empat orang. Ada lemari es kecil dan area makan.</p></div>
+        <div class="price">Rp1.100.000<small>per malam</small></div>
+      </article>
+    </div>
+    <p class="note">Harga di atas contoh dan dapat berubah pada akhir pekan atau musim liburan.</p>
+  </div>
+</section>
+
+<section id="fasilitas">
+  <div class="wrap">
+    <h2>Fasilitas</h2>
+    <ul class="fac">
+      <li><b>Sarapan Nusantara</b><span>Nasi uduk, bubur ayam, dan roti, 06.30–10.00.</span></li>
+      <li><b>Restoran</b><span>Makan siang dan malam dengan menu lokal.</span></li>
+      <li><b>Kolam renang</b><span>Terbuka setiap hari, 07.00–20.00.</span></li>
+      <li><b>Ruang pertemuan</b><span>Kapasitas 40 orang, dengan proyektor.</span></li>
+      <li><b>Parkir</b><span>Gratis untuk tamu yang menginap.</span></li>
+      <li><b>Layanan kamar</b><span>Laundry dan antar makanan ke kamar.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="jaringan" class="net">
+  <div class="wrap">
+    <h2>Wi-Fi yang tetap menyala</h2>
+    <p class="lead">Jaringan hotel memakai dua jalur penyedia internet, <code>IndiHome</code> dan <code>IForte</code>. Jika satu jalur bermasalah, koneksi tamu tetap berjalan lewat jalur lainnya. Wi-Fi tersedia di kamar, lobi, restoran, dan ruang pertemuan tanpa biaya tambahan.</p>
+  </div>
+</section>
+
+<section id="pesan">
+  <div class="wrap">
+    <h2>Pesan kamar</h2>
+    <p class="lead">Isi formulir ini, lalu kirim lewat WhatsApp. Resepsionis akan mengonfirmasi ketersediaan kamar.</p>
+    <form id="f" style="margin-top:1.75rem" novalidate>
+      <label class="full">Nama lengkap<input id="nama" required autocomplete="name"></label>
+      <label>Tanggal check-in<input id="cin" type="date" required></label>
+      <label>Tanggal check-out<input id="cout" type="date" required></label>
+      <label>Tipe kamar
+        <select id="tipe"><option>Kamar Standar</option><option>Kamar Deluxe</option><option>Suite Keluarga</option></select>
+      </label>
+      <label>Jumlah tamu<input id="tamu" type="number" min="1" max="4" value="2"></label>
+      <div class="full"><button class="btn" type="submit">Kirim lewat WhatsApp</button></div>
+      <p id="msg" class="full" role="alert"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Hotel Nusantara Jaya</b><br>Jl. Contoh Raya No. 12, Jakarta Barat</div>
+    <div><b>Kontak</b><br>Telepon (021) 555-0123<br>reservasi@nusantarajaya.example</div>
+    <div>&copy; 2026 Hotel Nusantara Jaya</div>
+  </div>
+</footer>
+
+<script>
+// Ganti dengan nomor WhatsApp hotel (format internasional, tanpa + atau spasi).
+var WA_NUMBER = "6281234567890";
+var f = document.getElementById("f"), msg = document.getElementById("msg");
+var today = new Date().toISOString().slice(0,10);
+document.getElementById("cin").min = today;
+f.addEventListener("submit", function(e){
+  e.preventDefault();
+  var nama = document.getElementById("nama").value.trim();
+  var cin = document.getElementById("cin").value, cout = document.getElementById("cout").value;
+  var tipe = document.getElementById("tipe").value, tamu = document.getElementById("tamu").value;
+  if(!nama || !cin || !cout){ msg.textContent = "Lengkapi nama, tanggal check-in, dan tanggal check-out."; return; }
+  if(cout <= cin){ msg.textContent = "Tanggal check-out harus setelah tanggal check-in."; return; }
+  msg.textContent = "";
+  var teks = "Halo Hotel Nusantara Jaya, saya " + nama + " ingin memesan " + tipe +
+    " untuk " + tamu + " tamu, check-in " + cin + ", check-out " + cout + ".";
+  window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(teks), "_blank", "noopener");
+});
+</script>
+</body>
+</html>
